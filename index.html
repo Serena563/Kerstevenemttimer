@@ -72,15 +72,19 @@ footer p{flex-basis:100%;font-size:15px}
 <footer>
 <button id="snd" aria-pressed="true">Geluid aan</button>
 <button id="auto" aria-pressed="false">Vanzelf opnieuw: uit</button>
-<p>De timer begint met de tijden uit je puntenlijst en leert bij elke keer Gepakt. Was je even weg, dan telt die tijd niet mee. Met − en + schuif je het aftellen zelf op.</p>
+<p>De timer begint met de tijden uit je puntenlijst en leert bij elke keer Gepakt. Hij neemt de tijd die het vaakst voorkomt. Miste je er een of was je even weg, dan telt dat niet mee. Met − en + schuif je het aftellen zelf op.</p>
 </footer>
 <script>{
 const KEY='kersttimer1',$=(q,r=document)=>r.querySelector(q);
 let S={bal:{dur:135,end:0},sok:{dur:900,end:0},snd:true,auto:false};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.bal&&o.sok)S=o}catch(e){}
 // Tussenpozen in seconden uit de puntenlijst; nieuwe metingen komen erbij
-const seed={bal:[136,161,129,157,125,139,119,123,119,148,128,121,123,132],sok:[915,993]},slack={bal:10,sok:30};
-const learn=k=>{const a=[...seed[k],...S[k].hist].slice(-15).sort((x,y)=>x-y),m=a.length>>1;return Math.round(a.length%2?a[m]:(a[m-1]+a[m])/2)};
+const seed={bal:[136,161,129,157,125,139,119,123,119,148,128,121,123,132],sok:[915,993]};
+// Meest voorkomende tijd uit alle metingen: zoek het groepje waar de meeste tijden dicht bij elkaar liggen
+const breed={bal:20,sok:120};
+const learn=k=>{const a=[...seed[k],...S[k].hist].sort((x,y)=>x-y);let best=[];
+ for(let i=0;i<a.length;i++){const g=a.slice(i).filter(x=>x-a[i]<=breed[k]);if(g.length>best.length||(g.length===best.length&&g[g.length-1]-g[0]<best[best.length-1]-best[0]))best=g}
+ const m=best.length>>1;return Math.round(best.length%2?best[m]:(best[m-1]+best[m])/2)};
 const setDur=k=>{S[k].dur=Math.max(30,learn(k)+S[k].adj)};
 for(const k of['bal','sok']){const t=S[k];if(!Array.isArray(t.hist)){
  t.hist=[];t.adj=t.dur===(k==='bal'?135:900)?0:t.dur-learn(k);t.run=t.dur;t.last=t.end?t.end-t.dur*1000:0;t.note='';t.prev=null}
@@ -133,7 +137,7 @@ function tick(){
   put($('.msg',el),due||now<flash[k]?'Wissel nu van pagina':t.end?'Nog even wachten':'Klaar om te starten');
   put($('.go',el),t.end?'Gepakt':'Start');
   put($('output',el),fmt(t.dur));
-  put($('.info',el),(t.note?t.note+'. ':'')+(t.hist.length?t.hist.length+(t.hist.length>14?' of meer':'')+' keer gemeten':'Nog niets zelf gemeten'));
+  put($('.info',el),(t.note?t.note+'. ':'')+(t.hist.length?t.hist.length+' keer gemeten':'Nog niets zelf gemeten'));
   $('.undo',el).hidden=!t.prev;
   const p=t.end?Math.min(1,Math.max(0,1-(t.end-now)/(t.dur*1000))):0;
   $('.fill',el).setAttribute('y',210-p*160);
@@ -150,10 +154,10 @@ for(const [k,st,min] of[['bal',5,30],['sok',30,60]]){
   t.prev={last:t.last,end:t.end,run:t.run,hist:[...t.hist],note:t.note};
   if(t.last){
    const sec=Math.round((now-t.last)/1000);
-   if(sec<t.run*.5)t.note=fmt(sec)+' is erg kort, telt niet mee';
-   else if(sec>t.run*1.6)t.note='Je was even weg, telt niet mee';
-   // Vlak na nul is reactietijd: dan klopte de tijd en mag hij niet oplopen
-   else{t.hist=[...t.hist,sec>t.run&&sec<=t.run+slack[k]?t.run:sec].slice(-15);t.note='Laatste keer: '+fmt(sec)}
+   const norm=learn(k);
+   if(sec<norm*.5)t.note=fmt(sec)+' is erg kort, telt niet mee';
+   else if(sec>norm*1.5)t.note=fmt(sec)+' is te lang, telt niet mee';
+   else{t.hist=[...t.hist,sec].slice(-1000);t.note='Laatste keer: '+fmt(sec)}
   }
   setDur(k);t.last=now;t.run=t.dur;t.end=now+t.dur*1000;flash[k]=0;save();tick();later(k)};
  $('.undo',el).onclick=()=>{if(!t.prev)return;Object.assign(t,t.prev);t.prev=null;setDur(k);save();tick();later(k)};
