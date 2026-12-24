@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kerstbal timer</title>
+<meta name="claude:search" content="Aftelklok met twee timers, een voor kerstballen en een voor kerstsokken in een spel. Je drukt op Gepakt om opnieuw af te tellen, de timer leert van de gemeten tijden, en je krijgt een geluidje als het tijd is om van pagina te wisselen. Kerstbal en kerstsok lopen langzaam vol op een cranberryrode achtergrond. Ook wel countdown of herinnering.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#7a1029;--deep:#570819;--ink:#fff7f2;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1{font-size:32px;line-height:1.05;font-weight:600;margin:0 0 6px}
+h2{font-size:22px;font-weight:500;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:14px;background:var(--deep)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header,main,footer{max-width:900px;margin:auto;padding:24px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Kerstbal timer</h1><p>Druk op Gepakt zodra je er een hebt, ook als de klok nog niet op nul staat. De timer leert zo de echte tijd.</p></header>
+<style>
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:0}
+section{text-align:center;display:grid;gap:10px;justify-items:center;align-content:start}
+svg{width:min(100%,250px);height:auto;display:block;transform-origin:50% 0}
+.time{font-size:clamp(40px,11vw,76px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.msg{min-height:3em;display:grid;place-items:center}
+.go{width:100%;max-width:260px;min-height:60px;background:var(--gold);color:#3b0510;font-size:21px;font-weight:600}
+.step{display:flex;align-items:center;gap:8px}.step button{width:44px;font-size:22px}.step output{min-width:3.4em;font-variant-numeric:tabular-nums}
+.info{font-size:15px;min-height:3em}.undo{padding:0 14px;font-size:15px}.undo[hidden]{display:none}
+#stop{grid-column:1/-1;min-height:56px;padding:0 16px;border:2px solid var(--ink);font-weight:500}#stop:disabled{opacity:.45;cursor:default}
+.due .time,.due .msg{color:var(--gold)}.due .msg{font-weight:600}
+.due svg{animation:sw .9s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+</style>
+<main>
+<section id="bal"><h2>Kerstbal</h2>
+<svg viewBox="0 0 200 220" aria-hidden="true"><defs><clipPath id="cb"><circle cx="100" cy="130" r="80"/></clipPath></defs>
+<path d="M100 0V32" stroke="#ffd166" stroke-width="3"/><circle cx="100" cy="35" r="9" fill="none" stroke="#ffd166" stroke-width="4"/><rect x="83" y="42" width="34" height="17" rx="4" fill="#ffd166"/>
+<g clip-path="url(#cb)"><rect width="200" height="220" fill="#570819"/><rect class="fill" x="0" y="210" width="200" height="170" fill="#ef3e55"/><path d="M0 118q25-22 50 0t50 0 50 0 50 0v22q-25 22-50 0t-50 0-50 0-50 0z" fill="#fff7f2" opacity=".9"/><path d="M150 50q55 90-40 165h90V50z" fill="#3b0510" opacity=".22"/></g>
+<ellipse cx="66" cy="88" rx="11" ry="19" transform="rotate(38 66 88)" fill="#fff" opacity=".6"/></svg>
+<div class="time" role="timer">2:15</div><p class="msg" aria-live="polite"></p><button class="go">Start</button>
+<div class="step"><button aria-label="Kerstbal 5 seconden korter">−</button><output></output><button aria-label="Kerstbal 5 seconden langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
+<section id="sok"><h2>Kerstsok</h2>
+<svg viewBox="0 0 200 220" aria-hidden="true"><defs><clipPath id="cs"><path d="M66 50H142V135Q142 150 130 160L84 200Q62 218 42 202 22 182 42 163L66 140Z"/></clipPath></defs>
+<path d="M134 0V34" stroke="#ffd166" stroke-width="3"/>
+<g clip-path="url(#cs)"><rect width="200" height="220" fill="#570819"/><rect class="fill" x="0" y="210" width="200" height="170" fill="#ef3e55"/><path d="M60 92H150V106H60zM60 120H150V134H60z" fill="#fff7f2" opacity=".9"/><path d="M20 160q34 2 46 50H20z" fill="#fff7f2" opacity=".9"/><path d="M122 40h30v110l-70 65z" fill="#3b0510" opacity=".22"/></g>
+<rect x="56" y="30" width="96" height="34" rx="15" fill="#fff7f2"/></svg>
+<div class="time" role="timer">15:00</div><p class="msg" aria-live="polite"></p><button class="go">Start</button>
+<div class="step"><button aria-label="Kerstsok 30 seconden korter">−</button><output></output><button aria-label="Kerstsok 30 seconden langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
+<button id="stop">Stop, ik ga even iets anders doen</button>
+</main>
+<style>
+footer{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+footer button{padding:0 18px}footer button[aria-pressed=true]{background:var(--ink);color:#570819}
+footer p{flex-basis:100%;font-size:15px}
+</style>
+<style>
+#push{max-width:900px;margin:0 auto;padding:0 16px}
+#push>div{background:var(--deep);border-radius:18px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#push h2,#push p{flex-basis:100%}#push p{font-size:15px}
+#push button{background:var(--bg);padding:0 18px}#push button[aria-pressed=true]{background:var(--ink);color:#570819}
+#push label{flex:1 1 220px;font-size:15px}
+#push input{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 12px;border:2px solid var(--gold);border-radius:12px;background:var(--ink);color:#3b0510;font:16px Fredoka,sans-serif}
+</style>
+<div id="push"><div><h2>Melding op je telefoon</h2>
+<p>Zet deze code in de ntfy-app op je telefoon. Gebruik op elk apparaat dezelfde code.</p>
+<label for="code">Jouw code<input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60"></label>
+<button id="copy">Kopieer</button><button id="pon" aria-pressed="false">Meldingen uit</button><button id="test">Stuur testmelding</button>
+<p id="pst" aria-live="polite"></p></div></div>
+<footer>
+<button id="snd" aria-pressed="true">Geluid aan</button>
+<button id="auto" aria-pressed="false">Vanzelf opnieuw: uit</button>
+<p>De timer begint met de tijden uit je puntenlijst en leert bij elke keer Gepakt. Was je even weg, dan telt die tijd niet mee. Met − en + schuif je het aftellen zelf op.</p>
+</footer>
+<script>{
+const KEY='kersttimer1',$=(q,r=document)=>r.querySelector(q);
+let S={bal:{dur:135,end:0},sok:{dur:900,end:0},snd:true,auto:false};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.bal&&o.sok)S=o}catch(e){}
+// Tussenpozen in seconden uit de puntenlijst; nieuwe metingen komen erbij
+const seed={bal:[136,161,129,157,125,139,119,123,119,148,128,121,123,132],sok:[915,993]},slack={bal:10,sok:30};
+const learn=k=>{const a=[...seed[k],...S[k].hist].slice(-15).sort((x,y)=>x-y),m=a.length>>1;return Math.round(a.length%2?a[m]:(a[m-1]+a[m])/2)};
+const setDur=k=>{S[k].dur=Math.max(30,learn(k)+S[k].adj)};
+for(const k of['bal','sok']){const t=S[k];if(!Array.isArray(t.hist)){
+ t.hist=[];t.adj=t.dur===(k==='bal'?135:900)?0:t.dur-learn(k);t.run=t.dur;t.last=t.end?t.end-t.dur*1000:0;t.note='';t.prev=null}
+ setDur(k)}
+// Meldingen: ntfy bewaart het bericht en stuurt het als de tijd om is
+const rnd=()=>'kerst-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+const okCode=c=>/^[A-Za-z0-9_-]{6,60}$/.test(c);
+const inHash=(location.hash.match(/^#code=(.+)$/)||[])[1];
+if(inHash&&okCode(inHash)){if(S.topic!==inHash){S.topic=inHash;S.push=true}history.replaceState(null,'',location.pathname)}
+if(!S.topic)S.topic=rnd();
+const naam={bal:'Kerstbal',sok:'Kerstsok'},say=t=>{$('#pst').textContent=t};
+const send=async(path,opt,ok)=>{try{const x=await fetch('https://ntfy.sh/'+S.topic+path,opt);if(!x.ok)throw x.status;if(ok)say(ok)}
+ catch(e){say(e===429?'Er zijn vandaag te veel meldingen verstuurd. De timer zelf loopt gewoon door.':'De melding kon niet verstuurd worden. Heb je internet?')}};
+const head=()=>({Priority:'4',Click:location.href.split('#')[0]+'#code='+S.topic});
+// Zelfde bericht-id per soort: een nieuwe klik vervangt de oude melding
+const plan=k=>{if(!S.push)return;const sec=Math.round((S[k].end-Date.now())/1000);
+ if(sec<10)return stop(k);
+ return send('/'+k,{method:'POST',body:naam[k]+': wissel nu van pagina',headers:{...head(),In:sec+'s'}},'Melding voor de '+naam[k].toLowerCase()+' staat klaar.')};
+const stop=k=>send('/'+k,{method:'DELETE'});
+const wacht={},later=k=>{clearTimeout(wacht[k]);wacht[k]=setTimeout(()=>plan(k),800)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const rang={bal:0,sok:0},flash={bal:0,sok:0};
+let ac;
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}};
+const beep=ns=>{if(!S.snd||!ac)return;ns.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.2;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.55)})};
+const notes={bal:[1047,1319],sok:[784,988,1175,1568]};
+const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+function tick(){
+ const now=Date.now();
+ for(const k of['bal','sok']){
+  const t=S[k],el=$('#'+k);
+  if(t.end&&now>=t.end&&rang[k]!==t.end){
+   rang[k]=t.end;
+   if(now-t.end<60000){beep(notes[k]);flash[k]=now+10000}
+   if(S.auto){t.end=now+t.dur*1000;save();later(k)}
+  }
+  const left=t.end?Math.ceil((t.end-now)/1000):t.dur,due=t.end&&left<=0;
+  el.classList.toggle('due',!!(due||now<flash[k]));
+  put($('.time',el),fmt(Math.max(0,left)));
+  put($('.msg',el),due||now<flash[k]?'Wissel nu van pagina':t.end?'Nog even wachten':'Klaar om te starten');
+  put($('.go',el),t.end?'Gepakt':'Start');
+  put($('output',el),fmt(t.dur));
+  put($('.info',el),(t.note?t.note+'. ':'')+(t.hist.length?t.hist.length+(t.hist.length>14?' of meer':'')+' keer gemeten':'Nog niets zelf gemeten'));
+  $('.undo',el).hidden=!t.prev;
+  const p=t.end?Math.min(1,Math.max(0,1-(t.end-now)/(t.dur*1000))):0;
+  $('.fill',el).setAttribute('y',210-p*160);
+ }
+ $('#stop').disabled=!S.bal.end&&!S.sok.end;
+ put($('#snd'),S.snd?'Geluid aan':'Geluid uit');$('#snd').setAttribute('aria-pressed',S.snd);
+ put($('#pon'),S.push?'Meldingen aan':'Meldingen uit');$('#pon').setAttribute('aria-pressed',!!S.push);
+ put($('#auto'),'Vanzelf opnieuw: '+(S.auto?'aan':'uit'));$('#auto').setAttribute('aria-pressed',S.auto);
+}
+for(const [k,st,min] of[['bal',5,30],['sok',30,60]]){
+ const el=$('#'+k),t=S[k],b=el.querySelectorAll('.step button');
+ $('.go',el).onclick=()=>{
+  const now=Date.now();
+  t.prev={last:t.last,end:t.end,run:t.run,hist:[...t.hist],note:t.note};
+  if(t.last){
+   const sec=Math.round((now-t.last)/1000);
+   if(sec<t.run*.5)t.note=fmt(sec)+' is erg kort, telt niet mee';
+   else if(sec>t.run*1.6)t.note='Je was even weg, telt niet mee';
+   // Vlak na nul is reactietijd: dan klopte de tijd en mag hij niet oplopen
+   else{t.hist=[...t.hist,sec>t.run&&sec<=t.run+slack[k]?t.run:sec].slice(-15);t.note='Laatste keer: '+fmt(sec)}
+  }
+  setDur(k);t.last=now;t.run=t.dur;t.end=now+t.dur*1000;flash[k]=0;save();tick();later(k)};
+ $('.undo',el).onclick=()=>{if(!t.prev)return;Object.assign(t,t.prev);t.prev=null;setDur(k);save();tick();later(k)};
+ const ch=d=>{const n=Math.min(3600,Math.max(min,t.dur+d)),x=n-t.dur;if(t.end>Date.now()){t.end+=x*1000;t.run+=x}t.adj+=x;t.dur=n;save();tick();if(t.end>Date.now())later(k)};
+ b[0].onclick=()=>ch(-st);b[1].onclick=()=>ch(st);
+}
+// Stop wist ook het laatste klikmoment, zodat de pauze niet gemeten wordt
+$('#stop').onclick=()=>{for(const k of['bal','sok']){const t=S[k];t.end=0;t.last=0;t.prev=null;t.note='Gestopt';flash[k]=0;later(k)}save();tick()};
+$('#snd').onclick=()=>{S.snd=!S.snd;wake();beep(notes.bal);save();tick()};
+$('#auto').onclick=()=>{S.auto=!S.auto;save();tick()};
+$('#code').value=S.topic;
+$('#code').onchange=e=>{const c=e.target.value.trim();if(okCode(c)){S.topic=c;save();say('Code bewaard.')}else{say('Gebruik minstens 6 letters, cijfers of streepjes, zonder spaties.')}e.target.value=S.topic};
+$('#copy').onclick=()=>navigator.clipboard.writeText(S.topic).then(()=>say('Code gekopieerd.')).catch(()=>{$('#code').select();say('Houd de code ingedrukt om te kopiëren.')});
+$('#pon').onclick=()=>{S.push=!S.push;save();tick();for(const k of['bal','sok'])if(S[k].end>Date.now())S.push?later(k):stop(k);say(S.push?'Meldingen staan aan.':'Meldingen staan uit.')};
+$('#test').onclick=()=>send('',{method:'POST',body:'Gelukt! De kerstbal timer kan je bereiken.',headers:head()},'Testmelding verstuurd.');
+// Andere tabbladen op hetzelfde apparaat blijven gelijk
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;const o=JSON.parse(e.newValue);for(const k of['bal','sok'])Object.assign(S[k],o[k]);S.snd=o.snd;S.auto=o.auto;S.push=o.push;S.topic=o.topic;$('#code').value=S.topic;tick()});
+save();
+addEventListener('click',wake,true);
+document.addEventListener('visibilitychange',tick);
+// Een worker blijft doortikken als dit tabblad op de achtergrond staat
+try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),500)'])));w.onmessage=tick;w.onerror=()=>setInterval(tick,500)}catch(e){setInterval(tick,500)}
+tick();
+}</script></body></html>
