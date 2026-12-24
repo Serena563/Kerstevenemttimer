@@ -79,7 +79,7 @@ const KEY='kersttimer1',$=(q,r=document)=>r.querySelector(q);
 let S={bal:{dur:135,end:0},sok:{dur:900,end:0},snd:true,auto:false};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.bal&&o.sok)S=o}catch(e){}
 // Tussenpozen in seconden uit de puntenlijst; nieuwe metingen komen erbij
-const seed={bal:[136,161,129,157,125,139,119,123,119,148,128,121,123,132],sok:[915,993]};
+const seed={bal:[136,161,129,157,125,139,119,123,119,148,128,121,123,132,140,147,133,131,145,167,132],sok:[915,993]};
 // Meest voorkomende tijd uit alle metingen: zoek het groepje waar de meeste tijden dicht bij elkaar liggen
 const breed={bal:20,sok:120};
 const learn=k=>{const a=[...seed[k],...S[k].hist].sort((x,y)=>x-y);let best=[];
