@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border
 header,main,footer{max-width:900px;margin:auto;padding:24px 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1>Kerstbal timer</h1><p>Druk op Gepakt zodra je er een hebt, ook als de klok nog niet op nul staat. De timer leert zo de echte tijd.</p></header>
+<header><h1>Kerstbal timer</h1><p>Druk op Gepakt zodra je er een hebt, ook voor nul. Zo leert de timer de echte tijd. Miste je er een? Druk dan op Gemist.</p></header>
 <style>
 main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:0}
 section{text-align:center;display:grid;gap:10px;justify-items:center;align-content:start}
@@ -26,9 +26,10 @@ svg{width:min(100%,250px);height:auto;display:block;transform-origin:50% 0}
 .time{font-size:clamp(40px,11vw,76px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
 .msg{min-height:3em;display:grid;place-items:center}
 .go{width:100%;max-width:260px;min-height:60px;background:var(--gold);color:#3b0510;font-size:21px;font-weight:600}
+.mis{width:100%;max-width:260px;border:2px solid var(--gold)}.mis:disabled{opacity:.4;cursor:default}
 .step{display:flex;align-items:center;gap:8px}.step button{width:44px;font-size:22px}.step output{min-width:3.4em;font-variant-numeric:tabular-nums}
 .info{font-size:15px;min-height:3em}.undo{padding:0 14px;font-size:15px}.undo[hidden]{display:none}
-@media(max-width:759px){#vuur{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}#vuur>*{grid-column:2}#vuur svg{grid-column:1;grid-row:1/8;align-self:center}}
+@media(max-width:759px){#vuur{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}#vuur>*{grid-column:2}#vuur svg{grid-column:1;grid-row:1/9;align-self:center}}
 @media(min-width:760px){main{grid-template-columns:repeat(3,minmax(0,1fr))}.time{font-size:64px}}
 #stop{grid-column:1/-1;min-height:56px;padding:0 16px;border:2px solid var(--ink);font-weight:500}#stop:disabled{opacity:.45;cursor:default}
 .due .time,.due .msg{color:var(--gold)}.due .msg{font-weight:600}
@@ -41,21 +42,21 @@ svg{width:min(100%,250px);height:auto;display:block;transform-origin:50% 0}
 <path d="M100 0V32" stroke="#ffd166" stroke-width="3"/><circle cx="100" cy="35" r="9" fill="none" stroke="#ffd166" stroke-width="4"/><rect x="83" y="42" width="34" height="17" rx="4" fill="#ffd166"/>
 <g clip-path="url(#cb)"><rect width="200" height="220" fill="#570819"/><rect class="fill" x="0" y="210" width="200" height="170" fill="#ef3e55"/><path d="M0 118q25-22 50 0t50 0 50 0 50 0v22q-25 22-50 0t-50 0-50 0-50 0z" fill="#fff7f2" opacity=".9"/><path d="M150 50q55 90-40 165h90V50z" fill="#3b0510" opacity=".22"/></g>
 <ellipse cx="66" cy="88" rx="11" ry="19" transform="rotate(38 66 88)" fill="#fff" opacity=".6"/></svg>
-<div class="time" role="timer">2:15</div><p class="msg" aria-live="polite"></p><button class="go">Start</button>
+<div class="time" role="timer">2:15</div><p class="msg" aria-live="polite"></p><button class="go">Start</button><button class="mis" disabled>Gemist</button>
 <div class="step"><button aria-label="Kerstbal 5 seconden korter">−</button><output></output><button aria-label="Kerstbal 5 seconden langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
 <section id="sok"><h2>Kerstsok</h2>
 <svg viewBox="0 0 200 220" aria-hidden="true"><defs><clipPath id="cs"><path d="M66 50H142V135Q142 150 130 160L84 200Q62 218 42 202 22 182 42 163L66 140Z"/></clipPath></defs>
 <path d="M134 0V34" stroke="#ffd166" stroke-width="3"/>
 <g clip-path="url(#cs)"><rect width="200" height="220" fill="#570819"/><rect class="fill" x="0" y="210" width="200" height="170" fill="#ef3e55"/><path d="M60 92H150V106H60zM60 120H150V134H60z" fill="#fff7f2" opacity=".9"/><path d="M20 160q34 2 46 50H20z" fill="#fff7f2" opacity=".9"/><path d="M122 40h30v110l-70 65z" fill="#3b0510" opacity=".22"/></g>
 <rect x="56" y="30" width="96" height="34" rx="15" fill="#fff7f2"/></svg>
-<div class="time" role="timer">15:00</div><p class="msg" aria-live="polite"></p><button class="go">Start</button>
+<div class="time" role="timer">15:00</div><p class="msg" aria-live="polite"></p><button class="go">Start</button><button class="mis" disabled>Gemist</button>
 <div class="step"><button aria-label="Kerstsok 30 seconden korter">−</button><output></output><button aria-label="Kerstsok 30 seconden langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
 <section id="vuur"><h2>Vuurwerk</h2>
 <svg viewBox="0 0 200 220" aria-hidden="true"><defs><clipPath id="cv"><path d="M100 14L140 66H130V160H70V66H60Z"/></clipPath></defs>
 <path d="M124 150V216" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/><path d="M86 160q-12 16-2 32M98 162q-4 14 2 26" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/>
 <g clip-path="url(#cv)"><rect width="200" height="220" fill="#570819"/><rect class="fill" x="0" y="210" width="200" height="170" fill="#ef3e55"/><path d="M70 104L130 80V98L70 122zM70 140L130 116V134L70 158z" fill="#fff7f2" opacity=".9"/><path d="M118 10h30v160h-30z" fill="#3b0510" opacity=".22"/></g>
 <path d="M36 34v20M26 44h20M168 88v16M160 96h16M34 112v12M28 118h12" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/></svg>
-<div class="time" role="timer">30:00</div><p class="msg" aria-live="polite"></p><button class="go">Start</button>
+<div class="time" role="timer">30:00</div><p class="msg" aria-live="polite"></p><button class="go">Start</button><button class="mis" disabled>Gemist</button>
 <div class="step"><button aria-label="Vuurwerk 1 minuut korter">−</button><output></output><button aria-label="Vuurwerk 1 minuut langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
 <button id="stop">Stop, ik ga even iets anders doen</button>
 </main>
@@ -149,6 +150,7 @@ function tick(){
   put($('.time',el),fmt(Math.max(0,left)));
   put($('.msg',el),due||now<flash[k]?'Wissel nu van pagina':t.end?'Nog even wachten':'Klaar om te starten');
   put($('.go',el),t.end?'Gepakt':'Start');
+  $('.mis',el).disabled=!t.end;
   put($('output',el),fmt(t.dur));
   put($('.info',el),(t.note?t.note+'. ':'')+(t.hist.length?t.hist.length+' keer gemeten':'Nog niets zelf gemeten'));
   $('.undo',el).hidden=!t.prev;
@@ -173,6 +175,10 @@ for(const [k,st,min] of[['bal',5,30],['sok',30,60],['vuur',60,300]]){
    else{t.hist=[...t.hist,sec].slice(-1000);t.note='Laatste keer: '+fmt(sec)}
   }
   setDur(k);t.last=now;t.run=t.dur;t.end=now+t.dur*1000;flash[k]=0;save();tick();later(k)};
+ // Gemist: opnieuw aftellen, maar niets meten (ook de volgende Gepakt niet, want het begin is onbekend)
+ $('.mis',el).onclick=()=>{
+  t.prev={last:t.last,end:t.end,run:t.run,hist:[...t.hist],note:t.note};
+  t.last=0;t.run=t.dur;t.end=Date.now()+t.dur*1000;t.note='Gemist, telt niet mee';flash[k]=0;save();tick();later(k)};
  $('.undo',el).onclick=()=>{if(!t.prev)return;Object.assign(t,t.prev);t.prev=null;setDur(k);save();tick();later(k)};
  const ch=d=>{const n=Math.min(3600,Math.max(min,t.dur+d)),x=n-t.dur;if(t.end>Date.now()){t.end+=x*1000;t.run+=x}t.adj+=x;t.dur=n;save();tick();if(t.end>Date.now())later(k)};
  b[0].onclick=()=>ch(-st);b[1].onclick=()=>ch(st);
