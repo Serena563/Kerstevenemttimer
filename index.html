@@ -27,7 +27,7 @@ svg{width:min(100%,250px);height:auto;display:block;transform-origin:50% 0}
 .msg{min-height:3em;display:grid;place-items:center}
 .go{width:100%;max-width:260px;min-height:60px;background:var(--gold);color:#3b0510;font-size:21px;font-weight:600}
 .mis{width:100%;max-width:260px;border:2px solid var(--gold)}.mis:disabled{opacity:.4;cursor:default}
-.step{display:flex;align-items:center;gap:8px}.step button{width:44px;font-size:22px}.step output{min-width:3.4em;font-variant-numeric:tabular-nums}
+.step{display:flex;align-items:center;gap:8px}.step button{width:44px;font-size:22px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.step output{min-width:3.4em;font-variant-numeric:tabular-nums}
 .info{font-size:15px;min-height:3em}.undo{padding:0 14px;font-size:15px}.undo[hidden]{display:none}
 @media(max-width:759px){#vuur{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}#vuur>*{grid-column:2}#vuur svg{grid-column:1;grid-row:1/9;align-self:center}}
 @media(min-width:760px){main{grid-template-columns:repeat(3,minmax(0,1fr))}.time{font-size:64px}}
@@ -43,21 +43,21 @@ svg{width:min(100%,250px);height:auto;display:block;transform-origin:50% 0}
 <g clip-path="url(#cb)"><rect width="200" height="220" fill="#570819"/><rect class="fill" x="0" y="210" width="200" height="170" fill="#ef3e55"/><path d="M0 118q25-22 50 0t50 0 50 0 50 0v22q-25 22-50 0t-50 0-50 0-50 0z" fill="#fff7f2" opacity=".9"/><path d="M150 50q55 90-40 165h90V50z" fill="#3b0510" opacity=".22"/></g>
 <ellipse cx="66" cy="88" rx="11" ry="19" transform="rotate(38 66 88)" fill="#fff" opacity=".6"/></svg>
 <div class="time" role="timer">2:15</div><p class="msg" aria-live="polite"></p><button class="go">Start</button><button class="mis" disabled>Gemist</button>
-<div class="step"><button aria-label="Kerstbal 5 seconden korter">−</button><output></output><button aria-label="Kerstbal 5 seconden langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
+<div class="step"><button aria-label="Kerstbal 1 seconde korter">−</button><output></output><button aria-label="Kerstbal 1 seconde langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
 <section id="sok"><h2>Kerstsok</h2>
 <svg viewBox="0 0 200 220" aria-hidden="true"><defs><clipPath id="cs"><path d="M66 50H142V135Q142 150 130 160L84 200Q62 218 42 202 22 182 42 163L66 140Z"/></clipPath></defs>
 <path d="M134 0V34" stroke="#ffd166" stroke-width="3"/>
 <g clip-path="url(#cs)"><rect width="200" height="220" fill="#570819"/><rect class="fill" x="0" y="210" width="200" height="170" fill="#ef3e55"/><path d="M60 92H150V106H60zM60 120H150V134H60z" fill="#fff7f2" opacity=".9"/><path d="M20 160q34 2 46 50H20z" fill="#fff7f2" opacity=".9"/><path d="M122 40h30v110l-70 65z" fill="#3b0510" opacity=".22"/></g>
 <rect x="56" y="30" width="96" height="34" rx="15" fill="#fff7f2"/></svg>
 <div class="time" role="timer">15:00</div><p class="msg" aria-live="polite"></p><button class="go">Start</button><button class="mis" disabled>Gemist</button>
-<div class="step"><button aria-label="Kerstsok 30 seconden korter">−</button><output></output><button aria-label="Kerstsok 30 seconden langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
+<div class="step"><button aria-label="Kerstsok 1 seconde korter">−</button><output></output><button aria-label="Kerstsok 1 seconde langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
 <section id="vuur"><h2>Vuurwerk</h2>
 <svg viewBox="0 0 200 220" aria-hidden="true"><defs><clipPath id="cv"><path d="M100 14L140 66H130V160H70V66H60Z"/></clipPath></defs>
 <path d="M124 150V216" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/><path d="M86 160q-12 16-2 32M98 162q-4 14 2 26" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/>
 <g clip-path="url(#cv)"><rect width="200" height="220" fill="#570819"/><rect class="fill" x="0" y="210" width="200" height="170" fill="#ef3e55"/><path d="M70 104L130 80V98L70 122zM70 140L130 116V134L70 158z" fill="#fff7f2" opacity=".9"/><path d="M118 10h30v160h-30z" fill="#3b0510" opacity=".22"/></g>
 <path d="M36 34v20M26 44h20M168 88v16M160 96h16M34 112v12M28 118h12" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/></svg>
 <div class="time" role="timer">30:00</div><p class="msg" aria-live="polite"></p><button class="go">Start</button><button class="mis" disabled>Gemist</button>
-<div class="step"><button aria-label="Vuurwerk 1 minuut korter">−</button><output></output><button aria-label="Vuurwerk 1 minuut langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
+<div class="step"><button aria-label="Vuurwerk 1 seconde korter">−</button><output></output><button aria-label="Vuurwerk 1 seconde langer">+</button></div><p class="info"></p><button class="undo" hidden>Klik ongedaan maken</button></section>
 <button id="stop">Stop, ik ga even iets anders doen</button>
 </main>
 <style>
@@ -82,7 +82,7 @@ footer p{flex-basis:100%;font-size:15px}
 <footer>
 <button id="snd" aria-pressed="true">Geluid aan</button>
 <button id="auto" aria-pressed="false">Vanzelf opnieuw: uit</button>
-<p>De timer begint met de tijden uit je puntenlijst en leert bij elke keer Gepakt. Hij neemt de tijd die het vaakst voorkomt. Miste je er een of was je even weg, dan telt dat niet mee. De tijd van het vuurwerk is nog een gok. Met − en + schuif je het aftellen zelf op.</p>
+<p>De timer begint met de tijden uit je puntenlijst en leert bij elke keer Gepakt. Hij neemt de tijd die het vaakst voorkomt. Miste je er een of was je even weg, dan telt dat niet mee. De tijd van het vuurwerk is nog een gok. Met − en + verander je de tijd met 1 seconde. Houd ingedrukt om sneller te gaan.</p>
 </footer>
 <script>{
 const KEY='kersttimer1',KS=['bal','sok','vuur'],$=(q,r=document)=>r.querySelector(q);
@@ -90,7 +90,7 @@ let S={bal:{dur:135,end:0},sok:{dur:900,end:0},snd:true,auto:false};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.bal&&o.sok)S=o}catch(e){}
 if(!S.vuur)S.vuur={dur:1800,end:0};
 // Tussenpozen in seconden uit de puntenlijst; nieuwe metingen komen erbij
-const seed={bal:[136,161,129,157,125,139,119,123,119,148,128,121,123,132,140,147,133,131,145,167,132,153,158,129,120,144,150,121,134,130,136,137,132,138,119,128,123,122,126],sok:[915,993,941],vuur:[1800]};
+const seed={bal:[136,161,129,157,125,139,119,123,119,148,128,121,123,132,140,147,133,131,145,167,132,153,158,129,120,144,150,121,134,130,136,137,132,138,119,128,123,122,126,122,129,123,119,121,134,135,131,128,120,126,120,130,125,120,134,133,132],sok:[915,993,941,889,1094],vuur:[1800]};
 // Meest voorkomende tijd uit alle metingen: zoek het groepje waar de meeste tijden dicht bij elkaar liggen
 const breed={bal:20,sok:120,vuur:240};
 const learn=k=>{const a=[...seed[k],...S[k].hist].sort((x,y)=>x-y);let best=[];
@@ -162,7 +162,7 @@ function tick(){
  put($('#pon'),S.dev?'Meldingen aan':'Meldingen uit');$('#pon').setAttribute('aria-pressed',!!S.dev);
  put($('#auto'),'Vanzelf opnieuw: '+(S.auto?'aan':'uit'));$('#auto').setAttribute('aria-pressed',S.auto);
 }
-for(const [k,st,min] of[['bal',5,30],['sok',30,60],['vuur',60,300]]){
+for(const [k,min] of [['bal',30],['sok',60],['vuur',300]]){
  const el=$('#'+k),t=S[k],b=el.querySelectorAll('.step button');
  $('.go',el).onclick=()=>{
   const now=Date.now();
@@ -181,7 +181,12 @@ for(const [k,st,min] of[['bal',5,30],['sok',30,60],['vuur',60,300]]){
   t.last=0;t.run=t.dur;t.end=Date.now()+t.dur*1000;t.note='Gemist, telt niet mee';flash[k]=0;save();tick();later(k)};
  $('.undo',el).onclick=()=>{if(!t.prev)return;Object.assign(t,t.prev);t.prev=null;setDur(k);save();tick();later(k)};
  const ch=d=>{const n=Math.min(3600,Math.max(min,t.dur+d)),x=n-t.dur;if(t.end>Date.now()){t.end+=x*1000;t.run+=x}t.adj+=x;t.dur=n;save();tick();if(t.end>Date.now())later(k)};
- b[0].onclick=()=>ch(-st);b[1].onclick=()=>ch(st);
+ // Eén tik is 1 seconde; vasthouden loopt door en gaat na even sneller
+ [-1,1].forEach((r,i)=>{let h,n;const los=()=>{clearTimeout(h);h=0},door=()=>{n++;ch(r*(n>12?10:1));h=setTimeout(door,120)};
+  b[i].onpointerdown=()=>{n=0;los();h=setTimeout(door,450)};
+  b[i].onpointerup=b[i].onpointerleave=b[i].onpointercancel=los;
+  b[i].oncontextmenu=e=>e.preventDefault();
+  b[i].onclick=()=>{los();if(!n)ch(r);n=0}});
 }
 // Stop wist ook het laatste klikmoment, zodat de pauze niet gemeten wordt
 $('#stop').onclick=()=>{for(const k of KS){const t=S[k];t.end=0;t.last=0;t.prev=null;t.note='Gestopt';flash[k]=0;later(k)}save();tick()};
